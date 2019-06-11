@@ -1,0 +1,103 @@
+Your dungeon class needs to fullfill a few requirements:
+* It needs to be extended from actlikeit.dungeons.CustomDungeon
+* It requires 3 constructors. One for initialization, one for encountering it anew, and one for loading a savefile from it
+* A shrinelist is needed.
+
+# The constructors
+This is a rather simple task, and more just needed so the gears in the background can turn than.
+```java
+    public static final String ID = MyAct.makeID("YOURACT"); //From the main mod file for best practices
+    private static final UIStrings uiStrings = CardCrawlGame.languagePack.getUIString(ID);
+    public static final String[] TEXT = uiStrings.TEXT;
+    public static final String NAME = TEXT[0];
+
+    public YOURACT() {
+        super(new YOURSCENE(), NAME(String), ID(String));
+    }
+
+    public YOURACT(CustomDungeon cd, AbstractPlayer p, ArrayList<String> emptyList) {
+        super(cd, p, emptyList);
+    }
+    public YOURACT(CustomDungeon cd, AbstractPlayer p, SaveFile sf) {
+        super(cd, p, sf);
+    }
+```
+This is the most barebones version of a custom act you can have. There are more super constructors available if you wish to change more parameters:
+```java
+
+    public CustomDungeon(AbstractScene scene, String NAME, String ID, boolean genericEvents)
+    //this boolean determins if the one-time events you can encounter in various acts, like the nasty potion shop lady event
+    //can be encountered in your act. It is default "true".
+
+    public CustomDungeon(AbstractScene scene, String NAME, String ID, String eventImg)
+    //This string is the filepath to the modal where event images and text are displayed on
+    //The default is "images/ui/event/panel.png" from the basegame.
+
+    public CustomDungeon(AbstractScene scene, String NAME, String ID, String eventImg, boolean genericEvents)
+    //Allows setting both of those at the same time.
+
+    public CustomDungeon(AbstractScene scene, String NAME, String ID, String eventImg, boolean genericEvents, int weakpreset, int strongpreset, int elitepreset)
+    //The previous 2 options plus 3 combat-relevant options.
+    //weakpreset determins how many "weak"-classified encounters you get before you start encountering stronger ones. Default is 2.
+    //strongpreset is the number of "strong"-classified encounters the game prepares for the entire act. Default is 12.
+    //elitepreset is the same for elite battles.
+
+    //More on enemies and their types in the section for adding enemies and registering your act.
+```
+# The shrinelist
+This is basically just a secondary eventlist. Regular events are handled differently with custom acts than with regular ones, but shrines are not, that's why the shrinelist is mandatory.
+```java
+    @Override
+    protected void initializeShrineList() {
+        //shrineList is a static variable in AbstractDungeon
+        shrineList.add("Match and Keep!");
+    }
+```
+You can leave it empty, fill it with ones provided by the basegame, or put your own stuff in.
+
+# Optional things
+```java
+    @Override
+    protected void initializeLevelSpecificChances() {
+        shopRoomChance = 0.05F;
+        restRoomChance = 0.12F;
+        treasureRoomChance = 0.0F;
+        eventRoomChance = 0.22F;
+        eliteRoomChance = 0.08F;
+        smallChestChance = 50;
+        mediumChestChance = 33;
+        largeChestChance = 17;
+        commonRelicChance = 50;
+        uncommonRelicChance = 33;
+        rareRelicChance = 17;
+        colorlessRareChance = 0.3F;
+        if (AbstractDungeon.ascensionLevel >= 12) {
+            cardUpgradedChance = 0.25F;
+        } else {
+            cardUpgradedChance = 0.5F;
+        }
+
+    }
+```
+This method determins the random chances of ... stuff happening in your act. Written here are the default values. You can override the method and put in your own as you see fit.
+
+```java
+    @Override
+    protected ArrayList<String> generateExclusions() {
+        ArrayList<String> retVal = new ArrayList<>();
+        switch (monsterList.get(monsterList.size() - 1)) {
+            case "Spheric Guardian":
+                retVal.add("Sentry and Sphere");
+                break;
+            case "3 Byrds":
+                retVal.add("Chosen and Byrds");
+                break;
+            case "Chosen":
+                retVal.add("Chosen and Byrds");
+                retVal.add("Cultist and Chosen");
+                break;
+        }
+        return retVal;
+    }
+```
+This method lets you put constraints on the **first** encounter after the weak encounters have been exhausted. The returned encounternames **can't** be the first strong encounter. Example above is provided by The City from the basegame.
