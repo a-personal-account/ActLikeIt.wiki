@@ -26,23 +26,29 @@ This is the most barebones version of a custom act you can have. There are more 
 ```java
 
     public CustomDungeon(AbstractScene scene, String NAME, String ID, boolean genericEvents)
-    //this boolean determins if the one-time events you can encounter in various acts, like the nasty potion shop lady event
-    //can be encountered in your act. It is default "true".
+    /**
+     * this boolean determins if the one-time events you can encounter in various acts, like the nasty potion shop lady event
+     * can be encountered in your act. It is default "true".
+    */
 
     public CustomDungeon(AbstractScene scene, String NAME, String ID, String eventImg)
-    //This string is the filepath to the modal where event images and text are displayed on
-    //The default is "images/ui/event/panel.png" from the basegame.
+    /**
+     * This string is the filepath to the modal where event images and text are displayed on
+     * The default is "images/ui/event/panel.png" from the basegame.
+    */
 
     public CustomDungeon(AbstractScene scene, String NAME, String ID, String eventImg, boolean genericEvents)
     //Allows setting both of those at the same time.
 
     public CustomDungeon(AbstractScene scene, String NAME, String ID, String eventImg, boolean genericEvents, int weakpreset, int strongpreset, int elitepreset)
-    //The previous 2 options plus 3 combat-relevant options.
-    //weakpreset determins how many "weak"-classified encounters you get before you start encountering stronger ones. Default is 2.
-    //strongpreset is the number of "strong"-classified encounters the game prepares for the entire act. Default is 12.
-    //elitepreset is the same for elite battles.
+    /**
+     * The previous 2 options plus 3 combat-relevant options.
+     * weakpreset determins how many "weak"-classified encounters you get before you start encountering stronger ones. Default is 2.
+     * strongpreset is the number of "strong"-classified encounters the game prepares for the entire act. Default is 12.
+     * elitepreset is the same for elite battles.
 
-    //More on enemies and their types in the section for adding enemies and registering your act.
+     * More on enemies and their types in the section for adding enemies and registering your act.
+    */
 ```
 # The shrinelist
 This is basically just a secondary eventlist. Regular events are handled differently with custom acts than with regular ones, but shrines are not, that's why the shrinelist is mandatory.
