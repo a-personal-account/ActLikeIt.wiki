@@ -10,10 +10,12 @@ This isn't a separate class, this all happens in your main modfile's receivePost
                         new Byrd(-400.0F, 0.0F),
                         new Byrd(-200.0F, 0.0F)
                 }), CustomDungeon.Monstertype.Weak);
-        //This would add a weak encounter containing two Byrds from the city.
-        //Normally, you'd have to register your encounterIDs to your monstergroup callbacks in basemod, but this function does that for you.
-        //So no additional work required to add this particular encounter. The same applies to all encounters added this way.
-        //You generally want a small amount of these, 3 or 4.
+        /**
+         * This would add a weak encounter containing two Byrds from the city.
+         * Normally, you'd have to register your encounterIDs to your monstergroup callbacks in basemod, but this function does that for you.
+         * So no additional work required to add this particular encounter. The same applies to all encounters added this way.
+         * You generally want a small amount of these, 3 or 4.
+        */
 
         act.addMonster("A_DIFFERENT_ENCOUNTERID_HERE",
                 () -> new MonsterGroup(new AbstractMonster[]{
@@ -22,8 +24,10 @@ This isn't a separate class, this all happens in your main modfile's receivePost
                         new Byrd(0.0F, 0.0F),
                         new Byrd(200.0F, 0.0F)
                 }), CustomDungeon.Monstertype.Strong);
-        //This would add a strong encounter containing four Byrds from the city. This is straightforward, isn't it?
-        //You generally want a medium amount of these, like between 6 and 10.
+        /**
+         * This would add a strong encounter containing four Byrds from the city. This is straightforward, isn't it?
+         * You generally want a medium amount of these, like between 6 and 10.
+        */
 
 
         act.addMonster("ANOTHER_ENCOUNTERID_BE_CREATIVE",
@@ -32,14 +36,18 @@ This isn't a separate class, this all happens in your main modfile's receivePost
                         new GremlinNob(0.0F, 0.0F),
                         new GremlinNob(200.0F, 0.0F)
                 }), CustomDungeon.Monstertype.Elite);
-        //This would add an elite encounter made of three Gremlin Nobs. That sounds fun, doesn't it?
-        //A small amount of these suffices. The basegame makes due with 3 per act.
+        /**
+         * This would add an elite encounter made of three Gremlin Nobs. That sounds fun, doesn't it?
+         * A small amount of these suffices. The basegame makes due with 3 per act.
+        */
 
 
         act.addBoss("YET_ANOTHER_ENCOUNTERID",
                 () -> new MonsterGroup(new Automaton()), "Filepath_to_what_will_be_displayed_on_the_map.png", "Filepath_to_what_will_be_displayed_on_the_mapOutline.png");
-        //And that is how to add a boss to your act. This would add The City's Automaton as a boss to your dungeon.
-        //As for how to make an outline image from a regular one, please refer to how the basegame does it.
+        /**
+         * And that is how to add a boss to your act. This would add The City's Automaton as a boss to your dungeon.
+         * As for how to make an outline image from a regular one, please refer to how the basegame does it.
+        */
 
         ...
     }
