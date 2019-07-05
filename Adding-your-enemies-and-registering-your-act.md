@@ -1,4 +1,4 @@
-To add your own enemy encounters, refer to [the basemod wiki](https://github.com/daviscook477/BaseMod/wiki/Custom-Monsters).
+To add your own enemy encounters, refer to [the basemod wiki](https://github.com/daviscook477/BaseMod/wiki/Custom-Monsters). Everything there that works for the basegame acts will also work for the custom acts.
 
 # Registering your act
 ```java
