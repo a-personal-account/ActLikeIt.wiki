@@ -6,6 +6,7 @@ Your dungeon class needs to fullfill a few requirements:
 # The constructors
 This is a rather simple task, and more just needed so the gears in the background can turn than.
 ```java
+public class YOURACT extends CustomDungeon {
     public static final String ID = MyAct.makeID("YOURACT"); //From the main mod file for best practices
     private static final UIStrings uiStrings = CardCrawlGame.languagePack.getUIString(ID);
     public static final String[] TEXT = uiStrings.TEXT;
@@ -21,6 +22,8 @@ This is a rather simple task, and more just needed so the gears in the backgroun
     public YOURACT(CustomDungeon cd, AbstractPlayer p, SaveFile sf) {
         super(cd, p, sf);
     }
+    ...
+}
 ```
 This is the most barebones version of a custom act you can have. There are more super constructors available if you wish to change more parameters:
 ```java
@@ -60,6 +63,17 @@ This is basically just a secondary eventlist. Regular events are handled differe
     }
 ```
 You can leave it empty, fill it with ones provided by the basegame, or put your own stuff in.
+
+# Music
+
+### To set your main music theme for your act, add the following to your main constructor:
+```java
+    public YOURACT() {
+        ...
+        this.setMainMusic("FILEPATH_OF_YOUR_MUSICFILE.ogg");
+        ...
+    }
+```
 
 # Optional things
 ```java
@@ -107,3 +121,48 @@ This method determins the random chances of ... stuff happening in your act. Wri
     }
 ```
 This method lets you put constraints on the **first** encounter after the weak encounters have been exhausted. The returned encounternames **can't** be the first strong encounter. Example above is provided by The City from the basegame.
+
+
+# Optional things in the main constructor
+
+### And to set additional music you wish to use in particular scenarios:
+```java
+    public YOURACT() {
+        ...
+        this.addTempMusic("UNIQUE_ID", "FILEPATH_OF_ANOTHER_MUSICFILE.ogg");
+        ...
+    }
+```
+To then play your situational music:
+```java
+        AbstractDungeon.getCurrRoom().playBgmInstantly("UNIQUE_ID");
+```
+If you want this to play during an elite fight, you need a custom monster, and put the above in its usePreBattleAction() method.
+```java
+    public void usePreBattleAction() {
+        ...
+        AbstractDungeon.getCurrRoom().playBgmInstantly("UNIQUE_ID");
+    }
+```
+
+### If you want your act to require the 3 keys to the ending:
+Sidenotes: This only works when you have access to the door, so only when replacing act 4 or higher.
+When you enter a custom act through the keydoor, you will lose your 3 keys.
+Approaching the heart will be an option at the end of every act after 3, but you can only go to "the ending" if you have all 3 keys.
+```java
+    public YOURACT() {
+        ...
+        this.finalAct = true;
+        ...
+    }
+```
+
+### If you want your act to start off with an event:
+(Note: if no event is specified and your act replaces the Exordium, you will start with the Neow event in your act)
+```java
+    public YOURACT() {
+        ...
+        this.onEnterEvent(YOUR_EVENT.class);
+        ...
+    }
+```
