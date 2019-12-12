@@ -7,6 +7,8 @@ To add your own enemy encounters, refer to [the basemod wiki](https://github.com
         ...
         CustomDungeon.addAct(2, new YOURACTHERE(...));
         //or
+        CustomDungeon.addAct(CustomDungeon.THECITY, new YOURACTHERE(...));
+        //or
         CustomDungeon.addAct(TheCity.ID, new YOURACTHERE(...));
         ...
     }
