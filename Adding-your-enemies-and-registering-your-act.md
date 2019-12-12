@@ -5,8 +5,7 @@ To add your own enemy encounters, refer to [the basemod wiki](https://github.com
     @Override
     public void receivePostInitialize() {
         ...
-        YOURACTHERE act = new YOURACTHERE(...);
-        act.addAct(TheCity.ID);
+        CustomDungeon.addAct(2, new YOURACTHERE(...));
         //or
         CustomDungeon.addAct(TheCity.ID, new YOURACTHERE(...));
         ...
