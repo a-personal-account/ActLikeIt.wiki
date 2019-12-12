@@ -130,6 +130,16 @@ This method determins the random chances of ... stuff happening in your act. Wri
 ```
 This method lets you put constraints on the **first** encounter after the weak encounters have been exhausted. The returned encounternames **can't** be the first strong encounter. Example above is provided by The City from the basegame.
 
+```java
+    ...
+    @Override
+    public void makeMap() {
+        ...
+    }
+    ...
+```
+Here you can create a custom map for your act. Examples of how to make a custom map can be found in the basegame's _The Ending_ act, in _The Animator_ mod, or the _Pale of the Ancients_ mod.
+If this method is not overridden, it uses the basegame method _AbstractDungeon.generateMap()_.
 
 # Optional things in the main constructor
 
@@ -165,18 +175,6 @@ Approaching the heart will be an option at the end of every act after 3, but you
         ...
     }
 ```
-
-### Making a custom map:
-As making a map is quite a complicated process, I can only really say **where** to do it, and not **how**.
-```java
-    ...
-    @Override
-    public void makeMap() {
-        ...
-    }
-    ...
-```
-Examples of how to make a custom map can be found in the basegame's The Ending act, in _The Animator_ mod, or the _Pale of the Ancients_ mod.
 
 ### If you want your act to start off with an event:
 (Note: if no event is specified and your act replaces the Exordium, you will start with the Neow event in your act)
