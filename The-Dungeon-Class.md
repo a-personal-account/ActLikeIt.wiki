@@ -166,6 +166,18 @@ Approaching the heart will be an option at the end of every act after 3, but you
     }
 ```
 
+### Making a custom map:
+As making a map is quite a complicated process, I can only really say **where** to do it, and not **how**.
+```java
+    ...
+    @Override
+    public void makeMap() {
+        ...
+    }
+    ...
+```
+Examples of how to make a custom map can be found in the basegame's The Ending act, in _The Animator_ mod, or the _Pale of the Ancients_ mod.
+
 ### If you want your act to start off with an event:
 (Note: if no event is specified and your act replaces the Exordium, you will start with the Neow event in your act)
 ```java
