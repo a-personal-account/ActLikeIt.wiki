@@ -150,7 +150,7 @@ If this method is not overridden, it uses the basegame method _AbstractDungeon.g
     }
 ```
 When this method returns true, the run ends after this act. Anything that you want to happen in your own ending needs to be put into this Ending() method. An example can be found in the _Pale of the Ancients_ mod.
-(Note that everything still functions normally in Endless. The Ending() method is not called in Endless mode.)
+(Note that this feature is only available if your act is at least act number 3. Everything still functions normally in Endless. The Ending() method is not called in Endless mode.)
 
 # Optional things in the main constructor
 
