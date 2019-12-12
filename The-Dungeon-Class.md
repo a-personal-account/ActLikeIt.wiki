@@ -141,6 +141,16 @@ This method lets you put constraints on the **first** encounter after the weak e
 Here you can create a custom map for your act. Examples of how to make a custom map can be found in the basegame's _The Ending_ act, in _The Animator_ mod, or the _Pale of the Ancients_ mod.
 If this method is not overridden, it uses the basegame method _AbstractDungeon.generateMap()_.
 
+```java
+    ...
+    @Override
+    public boolean Ending() {
+        ...
+        return true;
+    }
+```
+When this method returns true, the run ends after this act. Anything that you want to happen in your own ending needs to be put into this Ending method. An example can be found in the _Pale of the Ancients_ mod.
+
 # Optional things in the main constructor
 
 ### To set additional music you wish to use in particular scenarios:
