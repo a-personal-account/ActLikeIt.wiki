@@ -1,6 +1,7 @@
 Your dungeon class needs to fullfill a few requirements:
 * It needs to be extended from actlikeit.dungeons.CustomDungeon
 * It requires 3 constructors. One for initialization, one for encountering it anew, and one for loading a savefile from it
+* Have a method that returns the Scene
 * A shrinelist is needed.
 
 # The constructors
@@ -13,7 +14,7 @@ public class YOURACT extends CustomDungeon {
     public static final String NAME = TEXT[0];
 
     public YOURACT() {
-        super(new YOURSCENE(), NAME(String), ID(String));
+        super(NAME(String), ID(String));
     }
 
     public YOURACT(CustomDungeon cd, AbstractPlayer p, ArrayList<String> emptyList) {
@@ -22,36 +23,43 @@ public class YOURACT extends CustomDungeon {
     public YOURACT(CustomDungeon cd, AbstractPlayer p, SaveFile sf) {
         super(cd, p, sf);
     }
-    ...
 }
 ```
 This is the most barebones version of a custom act you can have. There are more super constructors available if you wish to change more parameters:
 ```java
 
-    public CustomDungeon(AbstractScene scene, String NAME, String ID, boolean genericEvents)
+    public CustomDungeon(String NAME, String ID, boolean genericEvents)
     /**
      * this boolean determins if the one-time events you can encounter in various acts, like the nasty potion shop lady event
      * can be encountered in your act. It is default "true".
     */
 
-    public CustomDungeon(AbstractScene scene, String NAME, String ID, String eventImg)
+    public CustomDungeon(String NAME, String ID, String eventImg)
     /**
      * This string is the filepath to the modal where event images and text are displayed on
      * The default is "images/ui/event/panel.png" from the basegame.
     */
 
-    public CustomDungeon(AbstractScene scene, String NAME, String ID, String eventImg, boolean genericEvents)
+    public CustomDungeon(String NAME, String ID, String eventImg, boolean genericEvents)
     //Allows setting both of those at the same time.
 
-    public CustomDungeon(AbstractScene scene, String NAME, String ID, String eventImg, boolean genericEvents, int weakpreset, int strongpreset, int elitepreset)
+    public CustomDungeon(String NAME, String ID, String eventImg, boolean genericEvents, int weakpreset, int strongpreset, int elitepreset)
     /**
      * The previous 2 options plus 3 combat-relevant options.
      * weakpreset determins how many "weak"-classified encounters you get before you start encountering stronger ones. Default is 2.
      * strongpreset is the number of "strong"-classified encounters the game prepares for the entire act. Default is 12.
      * elitepreset is the same for elite battles.
-
-     * More on enemies and their types in the section for adding enemies and registering your act.
     */
+```
+# The scene
+It's an unfortunate necessity, just like the 2 extra constructors.
+```java
+    ...
+    @Override
+    public AbstractScene DungeonScene() {
+        return new YOURSCENE();
+    }
+    ...
 ```
 # The shrinelist
 This is basically just a secondary eventlist. Regular events are handled differently with custom acts than with regular ones, but shrines are not, that's why the shrinelist is mandatory.
@@ -125,7 +133,7 @@ This method lets you put constraints on the **first** encounter after the weak e
 
 # Optional things in the main constructor
 
-### And to set additional music you wish to use in particular scenarios:
+### To set additional music you wish to use in particular scenarios:
 ```java
     public YOURACT() {
         ...
@@ -147,6 +155,7 @@ If you want this to play during an elite fight, you need a custom monster, and p
 
 ### If you want your act to require the 3 keys to the ending:
 Sidenotes: This only works when you have access to the door, so only when replacing act 4 or higher.
+           The act will also be available in Endless mode regardless.
 When you enter a custom act through the keydoor, you will lose your 3 keys.
 Approaching the heart will be an option at the end of every act after 3, but you can only go to "the ending" if you have all 3 keys.
 ```java
@@ -163,6 +172,23 @@ Approaching the heart will be an option at the end of every act after 3, but you
     public YOURACT() {
         ...
         this.onEnterEvent(YOUR_EVENT.class);
+        ...
+    }
+```
+
+### Conveniently adding enemy encounters:
+Note that this registers the encounter and assigns it at the same time, with no check if it has been registered before.
+```java
+    public YOURACT() {
+        ...
+        //For a weak encounter
+        addMonster(String ENCOUNTER_ID, (optional) String ENCOUNTER_NAME, () -> THE ACTUAL MONSTERS, (optional) float WEIGHT);
+        //For a strong encounter
+        addStrongMonster(String ENCOUNTER_ID, (optional) String ENCOUNTER_NAME, () -> THE ACTUAL MONSTERS, (optional) float WEIGHT);
+        //For an elite
+        addEliteEncounter(String ENCOUNTER_ID, (optional) String ENCOUNTER_NAME, () -> THE ACTUAL MONSTERS, (optional) float WEIGHT);
+        //For a boss
+        addBoss(String ENCOUNTER_ID, (optional) String ENCOUNTER_NAME, () -> THE ACTUAL MONSTERS, String MAPICON, String MAPICON_OUTLINE);
         ...
     }
 ```
