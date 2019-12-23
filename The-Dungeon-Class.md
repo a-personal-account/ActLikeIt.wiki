@@ -85,6 +85,22 @@ You can leave it empty, fill it with ones provided by the basegame, or put your 
 
 # Optional things
 ```java
+    public String getBodyText() {
+        return "blablabla";
+    }
+    public String getOptionText() {
+        return "blablabla";
+    }
+    public String getAfterSelectText() {
+        return "blablabla";
+    }
+```
+Overriding these methods allows you to customize the act-choice event.
+* getBodyText(): The text displayed in the Textbox of the event. The basegame acts do provide their own 1-2 sentences, so don't overdo it even though you have plenty of space.
+* getOptionText(): This is what is written on the button after "[Your Act Name] ".
+* getAfterSelectText(): After selecting your act, if this String is not empty, the textbox will be refilled with whatever you specify here.
+
+```java
     @Override
     protected void initializeLevelSpecificChances() {
         shopRoomChance = 0.05F;
