@@ -14,7 +14,7 @@ public class YOURACT extends CustomDungeon {
     public static final String NAME = TEXT[0];
 
     public YOURACT() {
-        super(NAME(String), ID(String));
+        super(NAME : String, ID : String);
     }
 
     public YOURACT(CustomDungeon cd, AbstractPlayer p, ArrayList<String> emptyList) {
@@ -51,6 +51,29 @@ This is the most barebones version of a custom act you can have. There are more 
      * elitepreset is the same for elite battles.
     */
 ```
+
+For example, if you wanted to change the amount of weak encounters to 3, it would look like this.
+```java
+public class Gensokyo extends CustomDungeon {
+    public static final String ID = Gensokyo.makeID("Gensokyo");
+    private static final UIStrings uiStrings = CardCrawlGame.languagePack.getUIString(ID);
+    public static final String[] TEXT = uiStrings.TEXT;
+    public static final String NAME = TEXT[0];
+
+    public Gensokyo() {
+        super(NAME, ID, "images/ui/event/panel.png", true, 3, 12, 10);
+    }
+
+    public Gensokyo(CustomDungeon cd, AbstractPlayer p, ArrayList<String> emptyList) {
+        super(cd, p, emptyList);
+    }
+    public Gensokyo(CustomDungeon cd, AbstractPlayer p, SaveFile sf) {
+        super(cd, p, sf);
+    }
+    ...
+}
+```
+
 # The scene
 It's an unfortunate necessity, just like the 2 extra constructors.
 ```java
