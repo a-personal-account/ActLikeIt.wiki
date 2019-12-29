@@ -2,7 +2,6 @@ Your dungeon class needs to fullfill a few requirements:
 * It needs to be extended from actlikeit.dungeons.CustomDungeon
 * It requires 3 constructors. One for initialization, one for encountering it anew, and one for loading a savefile from it
 * Have a method that returns the Scene
-* A shrinelist is needed.
 
 # The constructors
 This is a rather simple task, and more just needed so the gears in the background can turn than.
@@ -84,16 +83,6 @@ It's an unfortunate necessity, just like the 2 extra constructors.
     }
     ...
 ```
-# The shrinelist
-This is basically just a secondary eventlist. Regular events are handled differently with custom acts than with regular ones, but shrines are not, that's why the shrinelist is mandatory.
-```java
-    @Override
-    protected void initializeShrineList() {
-        //shrineList is a static variable in AbstractDungeon
-        shrineList.add("Match and Keep!");
-    }
-```
-You can leave it empty, fill it with ones provided by the basegame, or put your own stuff in.
 
 # Music
 
@@ -191,6 +180,16 @@ If this method is not overridden, it uses the basegame method _AbstractDungeon.g
 ```
 When this method is overridden, the run ends after this act. Anything that you want to happen in your own ending needs to be put into this Ending() method. An example can be found in the _Pale of the Ancients_ mod.
 (Note that this feature is only available if your act is at least act number 3. Everything still functions normally in Endless as the Ending() method is not called in Endless mode.)
+
+
+```java
+    @Override
+    protected void initializeShrineList() {
+        //shrineList is a static variable in AbstractDungeon
+        shrineList.add("Match and Keep!");
+    }
+```
+Here you can add the shrines that can pop up in the event rooms. By default it uses the shrinelist of the city.
 
 # Optional things in the main constructor
 
