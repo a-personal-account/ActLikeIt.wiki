@@ -106,11 +106,16 @@ It's an unfortunate necessity, just like the 2 extra constructors.
     public String getAfterSelectText() {
         return "blablabla";
     }
+
+    public String getActNumberText() {
+        return "Act 9001";
+    }
 ```
 Overriding these methods allows you to customize the act-choice event.
 * getBodyText(): The text displayed in the Textbox of the event. The basegame acts do provide their own 1-2 sentences, so don't overdo it even though you have plenty of space.
 * getOptionText(): This is what is written on the button after "[Your Act Name] ".
 * getAfterSelectText(): After selecting your act, if this String is not empty, the textbox will be refilled with whatever you specify here.
+* getActNumberText(): The "Act X" that usually displays when entering a new act. By default when replacing act 1-3 uses the basegame's localization and The Ending's "Final Act" text for any other actnumber.
 
 By default these are all empty. So no text in the textbox, only "[Your Act Name]" on the button, and it immediatly goes to your act after clicking it.
 
